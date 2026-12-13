@@ -114,7 +114,7 @@ fn heavy(root: &Path) -> Vec<Step> {
             &[
                 "clippy",
                 "-p",
-                "shizukana-core",
+                "todo-core",
                 "--target",
                 "aarch64-linux-android",
                 "--quiet",

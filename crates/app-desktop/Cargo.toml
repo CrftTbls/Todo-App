@@ -7,11 +7,11 @@ publish.workspace = true
 description = "Windows 版の実行ファイル"
 
 [features]
-default = ["shizukana-ui/desktop"]
-mcp = ["shizukana-ui/mcp"]
+default = ["todo-ui/desktop"]
+mcp = ["todo-ui/mcp"]
 
 [dependencies]
-shizukana-ui.workspace = true
+todo-ui.workspace = true
 
 [lints]
 workspace = true

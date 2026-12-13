@@ -1,5 +1,5 @@
 {
-  "shizukana-guard": {
+  "todo-guard": {
     "PreToolUse": [
       {
         "matcher": "run_command|write_file|edit_file",

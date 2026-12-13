@@ -6,7 +6,7 @@ use i_slint_backend_testing::{AccessibleRole, ElementHandle};
 #[test]
 fn pressing_add_increments_count() {
     i_slint_backend_testing::init_no_event_loop();
-    let window = shizukana_ui::build().expect("UI を組み立てられること");
+    let window = todo_ui::build().expect("UI を組み立てられること");
 
     let buttons: Vec<_> = ElementHandle::find_by_accessible_label(&window, "追加する")
         .filter(|e| e.accessible_role() == Some(AccessibleRole::Button))

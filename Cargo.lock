@@ -4101,22 +4101,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "shizukana-core"
-version = "0.1.0"
-dependencies = [
- "proptest",
-]
-
-[[package]]
-name = "shizukana-ui"
-version = "0.1.0"
-dependencies = [
- "i-slint-backend-testing",
- "slint",
- "slint-build",
-]
-
-[[package]]
 name = "shlex"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4696,7 +4680,23 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 name = "todo-app"
 version = "0.1.0"
 dependencies = [
- "shizukana-ui",
+ "todo-ui",
+]
+
+[[package]]
+name = "todo-core"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+]
+
+[[package]]
+name = "todo-ui"
+version = "0.1.0"
+dependencies = [
+ "i-slint-backend-testing",
+ "slint",
+ "slint-build",
 ]
 
 [[package]]

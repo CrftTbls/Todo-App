@@ -15,12 +15,12 @@ cognitive-complexity-threshold = 25
 excessive-nesting-threshold = 6
 
 disallowed-types = [
-  { path = "std::time::Instant", reason = "スリープ中に止まる。眠っている間も進む時計を使う(仕様 04 §6)", replacement = "shizukana_core::clock::Clock" },
+  { path = "std::time::Instant", reason = "スリープ中に止まる。眠っている間も進む時計を使う(仕様 04 §6)", replacement = "todo_core::clock::Clock" },
 ]
 
 disallowed-methods = [
   # 仕様
-  { path = "std::time::SystemTime::now", reason = "時刻は Clock から受け取る。テストで時刻を固定するため", replacement = "shizukana_core::clock::Clock::now_utc" },
+  { path = "std::time::SystemTime::now", reason = "時刻は Clock から受け取る。テストで時刻を固定するため", replacement = "todo_core::clock::Clock::now_utc" },
   { path = "std::thread::sleep", reason = "待機中のポーリングを持たない(仕様 02 §4)。次に知らせる時刻にタイマーを1本だけ掛ける" },
   # 位置が範囲外だとパニックする。画面から来る位置で起きやすい
   { path = "std::vec::Vec::remove", reason = "範囲外でパニックする。位置を確かめ、retain などで書く" },

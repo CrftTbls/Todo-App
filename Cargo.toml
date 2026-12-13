@@ -13,7 +13,7 @@ publish = false
 slint = { version = "=1.19.1", default-features = false, features = ["std", "compat-1-2"] }
 slint-build = "=1.19.1"
 i-slint-backend-testing = "=1.19.1"
-shizukana-ui = { path = "crates/ui" }
+todo-ui = { path = "crates/ui" }
 
 # 方針: 実害のある誤りと冗長さだけを機械で見つける。書き方の好みは縛らない。
 # ゲートは -D warnings で回すので、warn も失敗になる。

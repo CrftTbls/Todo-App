@@ -40,8 +40,8 @@ wildcards = "deny"
 allow-wildcard-paths = true
 deny = [
   # 層の境界: UI に依存してよいのは ui クレートだけ、DB に書くのは store クレートだけ(04 §1)
-  { crate = "slint", wrappers = ["shizukana-ui"], reason = "Slint は shizukana-ui からだけ使う。コアと同期は UI に依存させない" },
-  { crate = "rusqlite", wrappers = ["shizukana-store"], reason = "DB に書くのはストア層だけ(04 §1)" },
+  { crate = "slint", wrappers = ["todo-ui"], reason = "Slint は todo-ui からだけ使う。コアと同期は UI に依存させない" },
+  { crate = "rusqlite", wrappers = ["todo-store"], reason = "DB に書くのはストア層だけ(04 §1)" },
   # 仕様で使わないと決めたもの
   { crate = "automerge", reason = "04 §4: CRDT のライブラリは使わない。規則は自前で持ちプロパティテストで収束を確かめる" },
   { crate = "yrs", reason = "04 §4: 同上" },
