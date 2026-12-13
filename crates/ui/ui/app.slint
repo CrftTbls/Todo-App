@@ -1,0 +1,36 @@
+// 骨組みだけの画面。UI 工程の結果(アンダードック等)はここから組み立てる。
+// テストと MCP は accessible-label で要素を探すので、操作できる要素には必ず付ける。
+
+export component AppWindow inherits Window {
+    in-out property <int> task-count: 0;
+    callback add-task();
+
+    title: "Todo App";
+    preferred-width: 480px;
+    preferred-height: 320px;
+
+    VerticalLayout {
+        padding: 16px;
+        spacing: 8px;
+
+        count := Text {
+            text: "タスク " + root.task-count + " 件";
+            accessible-role: text;
+            accessible-label: "タスクの件数";
+        }
+
+        add := TouchArea {
+            height: 40px;
+            accessible-role: button;
+            accessible-label: "追加する";
+            accessible-action-default => { root.add-task(); }
+            clicked => { root.add-task(); }
+
+            Rectangle {
+                border-radius: 6px;
+                background: add.pressed ? #ddd : #eee;
+                Text { text: "追加する"; }
+            }
+        }
+    }
+}

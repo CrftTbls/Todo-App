@@ -1,0 +1,7 @@
+[alias]
+# xtask は製品とは別のワークスペース。Cargo.toml が壊れていてもガードが動くようにするため
+xtask = "run --quiet --locked --manifest-path xtask/Cargo.toml --target-dir target/xtask --"
+
+# 公開から3日たっていない版を取り込まない(悪意ある新版への備え)
+[registry]
+global-min-publish-age = "3 days"

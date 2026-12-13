@@ -1,0 +1,3 @@
+#!/bin/sh
+# 有効にする: git config core.hooksPath .githooks (1回だけ)
+exec cargo xtask gate fast

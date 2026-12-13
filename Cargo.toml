@@ -1,0 +1,89 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+# ゲートは独立させる。この Cargo.toml が壊れていても動くようにするため
+exclude = ["xtask"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[workspace.dependencies]
+slint = { version = "=1.19.1", default-features = false, features = ["std", "compat-1-2"] }
+slint-build = "=1.19.1"
+i-slint-backend-testing = "=1.19.1"
+shizukana-ui = { path = "crates/ui" }
+
+# 方針: 実害のある誤りと冗長さだけを機械で見つける。書き方の好みは縛らない。
+# ゲートは -D warnings で回すので、warn も失敗になる。
+# 変えるのは人だけ(変えたら `cargo xtask guard --relock`)。
+[workspace.lints.rust]
+unsafe_code = "deny"
+unused_must_use = "deny"
+# pub なのに外から使われていないもの(不要なコードの発見)
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+# 既定の群: correctness / suspicious / complexity(冗長な書き方) / perf / style
+all = { level = "warn", priority = -1 }
+
+# ── 製品コードはパニックしない(テストの中は許す) ──
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+unreachable = "deny"
+todo = "deny"
+unimplemented = "deny"
+indexing_slicing = "deny"
+string_slice = "deny"
+exit = "deny"
+
+# ── 失敗や値の欠けを黙って捨てない ──
+let_underscore_must_use = "deny"
+unused_result_ok = "deny"
+cast_possible_truncation = "warn"
+cast_possible_wrap = "warn"
+cast_sign_loss = "warn"
+match_wildcard_for_single_variants = "warn"
+float_cmp = "warn"
+
+# ── 冗長さ(しきい値は clippy.toml) ──
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+excessive_nesting = "warn"
+redundant_clone = "warn"
+needless_collect = "warn"
+redundant_else = "warn"
+redundant_closure_for_method_calls = "warn"
+unnecessary_wraps = "warn"
+unused_self = "warn"
+unused_async = "warn"
+match_same_arms = "warn"
+needless_pass_by_value = "warn"
+manual_let_else = "warn"
+implicit_clone = "warn"
+cloned_instead_of_copied = "warn"
+flat_map_option = "warn"
+used_underscore_binding = "warn"
+
+# ── 製品に残さない出力 ──
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+
+# ── 例外は #[expect(lint, reason = "...")] で理由を残す ──
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+ignore_without_reason = "warn"
+
+# ── 仕様から決まる禁止(中身は clippy.toml) ──
+disallowed_methods = "deny"
+disallowed_types = "deny"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+# 万一のパニックは巻き戻さずに止める。止める前に入力を退避する(仕様 02 §5)
+panic = "abort"

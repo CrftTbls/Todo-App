@@ -1,0 +1,17 @@
+[package]
+name = "xtask"
+version = "0.2.0"
+edition = "2024"
+publish = false
+description = "ゲートとガード。Claude Code・Antigravity・git・CI の全てがここを呼ぶ"
+
+# 製品のワークスペースから切り離す
+[workspace]
+
+[dependencies]
+serde_json = "1"
+sha2 = "0.10"
+
+[profile.dev]
+opt-level = 1
+debug = false

@@ -1,0 +1,23 @@
+{
+  ".agents/hooks.json": "04f9efedf27d9112daa1fb5840f4c953ff4d7b5912ce250da23ca339880ffd0f",
+  ".cargo/config.toml": "c8021fdcfac43af0937e8ec74a0f6d1fe6617b13c15a83cca8c427d4fe8c5e02",
+  ".cargo/mutants.toml": "402ce286ee5e84116363c295af1b2c00b852b85e6421abf4f8bc4485766ff327",
+  ".claude/settings.json の hooks": "dc2ca597247db92aab25644fb5ee506a9247d21fc04de8523eb519b5f0ad44e1",
+  ".config/nextest.toml": "529e06d7fdb5a32c8f09746e9bcfbd00ac4740653fe653743188f567bea21e4a",
+  ".githooks/pre-commit": "fb4fe0a589741aacfe03989629b74885a3dd483cb4e215fd53cc23bb5dee65f2",
+  ".githooks/pre-push": "df25aed00791f324be1625eb9973f71b640ac2821e709ec7258b577f2ad9945e",
+  ".github/workflows/gate.yml": "5ed5f508fd945e1e66d8537b3e91f74bf7271e835cd67bcaad96d8e29cf7c1b6",
+  "Cargo.toml [workspace.lints]": "97374c44c43d2644a4bf7ee0177e791123b2e36608283909ea5d60b076901727",
+  "clippy.toml": "2dbcacc33388ac837d909b535d025c97f0e040b040e6103b83431e7fb02a95eb",
+  "crates/ui/src/generated.rs": "209251b860823c016346dfee9f38d309a375875485b26c9efdb4525f6fe0d85d",
+  "deny.toml": "675a22cc27179c9923563bc08744a80920365b3e86598fc7d13cc3675f72fd65",
+  "rust-toolchain.toml": "8b7516e59e6bbdbea6f2d900e38d5a8fd6f5aeb4b692ac37eaac5ee27e682250",
+  "rustfmt.toml": "a72f230180ccfaf10db0b4e339b9d9066d2a678174b3da29cd9c905ee92f2cc3",
+  "xtask/Cargo.toml": "e50e95b29cf43f98019a23be03aad90f10422b33ddef4e9cad499b07892b370d",
+  "xtask/src/dup.rs": "40a450866f9d0178dbe772c94f445798a35a02aaa1dec3c118a79a79b0cb5ae0",
+  "xtask/src/gate.rs": "f6e52c12ceb2f4146680b24364d0c39ea98aada0ee9808f37219137fc9725646",
+  "xtask/src/hook.rs": "78bc643fe71dc816c54c24f3a22e7d6c0c170cce0184e9cc2e83152e2298cc8c",
+  "xtask/src/lock.rs": "9cf5e610f46639b061025d7b2ab91014f3b86df2f26425bc4fec08b641f2686d",
+  "xtask/src/main.rs": "cef4caa23c896663506b3259c2b2d2dc1f275d8e1e2abed918f12e629d007f04",
+  "xtask/src/signals.rs": "9046e0f0c1e34177a2c1a64e790cf7e091fe688adbabac159fc0a0eea9d31d16"
+}

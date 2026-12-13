@@ -1,0 +1,42 @@
+# 機械的に守らせる規則の中身。変えるのは人だけ。
+# reason はエージェントにそのまま渡るので、直し方まで書く。
+
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true
+allow-print-in-tests = true
+allow-dbg-in-tests = true
+
+# 冗長さの上限。多くは clippy の既定値(エージェントに細切れの関数を作らせない)
+too-many-lines-threshold = 100
+too-many-arguments-threshold = 7
+cognitive-complexity-threshold = 25
+excessive-nesting-threshold = 6
+
+disallowed-types = [
+  { path = "std::time::Instant", reason = "スリープ中に止まる。眠っている間も進む時計を使う(仕様 04 §6)", replacement = "shizukana_core::clock::Clock" },
+]
+
+disallowed-methods = [
+  # 仕様
+  { path = "std::time::SystemTime::now", reason = "時刻は Clock から受け取る。テストで時刻を固定するため", replacement = "shizukana_core::clock::Clock::now_utc" },
+  { path = "std::thread::sleep", reason = "待機中のポーリングを持たない(仕様 02 §4)。次に知らせる時刻にタイマーを1本だけ掛ける" },
+  # 位置が範囲外だとパニックする。画面から来る位置で起きやすい
+  { path = "std::vec::Vec::remove", reason = "範囲外でパニックする。位置を確かめ、retain などで書く" },
+  { path = "std::vec::Vec::swap_remove", reason = "範囲外でパニックする。位置を確かめ、retain などで書く" },
+  { path = "std::vec::Vec::insert", reason = "範囲外でパニックする。位置を len 以下に丸め、splice で入れる" },
+  # 文字の途中だとパニックする。日本語で起きやすい
+  { path = "std::string::String::remove", reason = "文字の途中だとパニックする。chars で作り直す" },
+  { path = "std::string::String::insert", reason = "文字の途中だとパニックする。split_at_checked で分けて作り直す" },
+  { path = "std::string::String::insert_str", reason = "文字の途中だとパニックする。split_at_checked で分けて作り直す" },
+  { path = "std::string::String::truncate", reason = "文字の途中だとパニックする。floor_char_boundary か chars().take(n) を使う" },
+  # 画面のコールバックの中で二重に借りるとパニックする
+  { path = "std::cell::RefCell::borrow", reason = "二重に借りるとパニックする", replacement = "std::cell::RefCell::try_borrow" },
+  { path = "std::cell::RefCell::borrow_mut", reason = "二重に借りるとパニックする", replacement = "std::cell::RefCell::try_borrow_mut" },
+  # Slint の API のうちパニックするもの
+  { path = "slint::Weak::unwrap", reason = "部品が破棄済みだとパニックする", replacement = "slint::Weak::upgrade" },
+  { path = "slint::VecModel::insert", reason = "範囲外でパニックする。Result を返す Model::insert_row を使う" },
+  { path = "slint::VecModel::remove", reason = "範囲外でパニックする。Result を返す Model::remove_row を使う" },
+  { path = "slint::VecModel::swap", reason = "範囲外でパニックする。Model::set_row_data を2回使う" },
+]

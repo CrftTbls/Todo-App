@@ -1,0 +1,6 @@
+# 改行は LF に固定する(規則ファイルのハッシュと sh のフックが CRLF で壊れるため)
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.ico binary
+*.webp binary

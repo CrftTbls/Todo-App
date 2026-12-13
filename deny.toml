@@ -1,0 +1,54 @@
+# cargo-deny: 依存の方向とライセンス、仕様で「使わない」と決めたものを機械的に止める
+
+[graph]
+targets = [
+  "x86_64-pc-windows-msvc",
+  "aarch64-linux-android",
+  "x86_64-unknown-linux-gnu",
+]
+all-features = false
+
+[advisories]
+yanked = "deny"
+
+[licenses]
+# Slint は「GPL-3.0-only OR Royalty-free-2.0 OR Software-3.0」。Royalty-free だけを許可し、
+# GPL 単独のクレートが入ったら止める(04 §1 のライセンス方針)
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "Unicode-3.0",
+  "BSL-1.0",
+  "CC0-1.0",
+  "LicenseRef-Slint-Royalty-free-2.0",
+]
+confidence-threshold = 0.9
+
+# publish = false の自前クレートはライセンス検査から外す
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# ワークスペース内の path 依存は版の指定なしを許す
+allow-wildcard-paths = true
+deny = [
+  # 層の境界: UI に依存してよいのは ui クレートだけ、DB に書くのは store クレートだけ(04 §1)
+  { crate = "slint", wrappers = ["shizukana-ui"], reason = "Slint は shizukana-ui からだけ使う。コアと同期は UI に依存させない" },
+  { crate = "rusqlite", wrappers = ["shizukana-store"], reason = "DB に書くのはストア層だけ(04 §1)" },
+  # 仕様で使わないと決めたもの
+  { crate = "automerge", reason = "04 §4: CRDT のライブラリは使わない。規則は自前で持ちプロパティテストで収束を確かめる" },
+  { crate = "yrs", reason = "04 §4: 同上" },
+  { crate = "openssl", use-instead = "rustls" },
+  { crate = "native-tls", use-instead = "rustls" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

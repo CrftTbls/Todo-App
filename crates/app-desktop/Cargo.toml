@@ -1,0 +1,17 @@
+[package]
+name = "todo-app"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Windows 版の実行ファイル"
+
+[features]
+default = ["shizukana-ui/desktop"]
+mcp = ["shizukana-ui/mcp"]
+
+[dependencies]
+shizukana-ui.workspace = true
+
+[lints]
+workspace = true

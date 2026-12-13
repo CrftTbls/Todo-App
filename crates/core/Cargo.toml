@@ -1,0 +1,15 @@
+[package]
+name = "shizukana-core"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "規則・データモデル・日付計算(UI と DB に依存しない)"
+
+[dependencies]
+
+[dev-dependencies]
+proptest = "1.12"
+
+[lints]
+workspace = true

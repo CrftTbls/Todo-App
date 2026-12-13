@@ -1,0 +1,26 @@
+[package]
+name = "shizukana-ui"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Slint の UI。Slint に依存してよいのはこのクレートだけ(deny.toml で強制)"
+
+[features]
+default = []
+# 実機の窓。常駐メモリの目標(02 §4)に合わせ、既定はソフトウェア描画
+desktop = ["slint/backend-winit", "slint/renderer-software", "slint/accessibility"]
+# AI エージェントが動いているアプリを覗くための MCP(SLINT_MCP_PORT を設定したときだけ起動)
+mcp = ["slint/mcp"]
+
+[dependencies]
+slint.workspace = true
+
+[build-dependencies]
+slint-build.workspace = true
+
+[dev-dependencies]
+i-slint-backend-testing.workspace = true
+
+[lints]
+workspace = true

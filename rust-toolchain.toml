@@ -1,0 +1,5 @@
+[toolchain]
+# 2026-12 時点の安定版は 1.100 系。環境に合わせて人が上げる(エージェントは変更不可)
+channel = "1.100"
+components = ["rustfmt", "clippy"]
+targets = ["x86_64-pc-windows-msvc", "aarch64-linux-android"]

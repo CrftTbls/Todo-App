@@ -1,0 +1,5 @@
+# 変えた行に小さな誤りを入れ、テストが気づくかを確かめる(gate full で使う)
+test_tool = "nextest"
+timeout_multiplier = 3.0
+# 画面の層は人が動かして確かめるので対象外
+exclude_globs = ["crates/ui/**", "crates/app-*/**"]
