@@ -1,8 +1,8 @@
-# Todo App
+# platan
 
 Windows と Android で動く、常駐しても軽い Todo アプリ。Rust + Slint。
 
-- 仕様の正本(仮名の「静かな秘書」で書かれている): GitHub の `CrftTbls/Agent-Memory`、`projects/shizukana-hisho/docs/静かな秘書_新案/`(00〜05)。未決の事項は同じ場所の `99_問題一覧.md`
+- 仕様の正本: GitHub の `CrftTbls/Agent-Memory`、`projects/platan/docs/platan_新案/`(00〜05)。未決の事項は同じ場所の `99_問題一覧.md`
 - 機能の一覧と受入基準: `features.json`。基準を満たすテストが通ったら `passes` を `true` にする
 
 ## 構成

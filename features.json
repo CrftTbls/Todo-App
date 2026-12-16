@@ -1,5 +1,5 @@
 {
-  "source": "Agent-Memory projects/shizukana-hisho/docs/静かな秘書_新案/01_機能要件.md §4",
+  "source": "Agent-Memory projects/platan/docs/platan_新案/01_機能要件.md §4",
   "rule": "受入基準を満たすテストが通ったら passes を true にする",
   "features": [
     {
